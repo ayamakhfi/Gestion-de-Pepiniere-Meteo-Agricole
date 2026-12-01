@@ -6,7 +6,335 @@
         <title>FloraDesk</title>
         <link rel="stylesheet" href="./dist/output.css">
     </head>
-    <body>
+    <body class="bg-[#F8F5EF] text-[#30291F] p-4 md:p-[18px]">
+        <header class="flex flex-row items-center justify-between gap-5 px-2 py-2 mb-5" >
+       
+        <!-- ------------------------logo----------------- -->
         
+        <img src="./images/Logo FloraDesk – Pépinière digitale.png" alt="logo" class="h-25 w-45">
+        
+        <!-- -------------------------------recherche------------------------- -->
+          <div class="relative w-full md:w-[46%]">
+            <input type="text" id="search" placeholder="Rechercher une Plante" 
+            class="w-full rounded-full border border-[#EDE4D6] bg-white/70 py-4 pl-14 pr-5 text-base shadow-sm outline-none focus:border-[#899B68]">
+            <span class="absolute left-5 top-1/2 -translate-y-1/2 text-2xl">⌕</span>
+            <p id="erreur" class="text-red-600 text-sm"></p>
+           </div>
+
+        <!-- -------------------------maps------------------------------- -->
+         <div class="flex flex-row gap-2">
+         <img src="images/localisation.png" alt="localisation" class="h-8 w-8 object-contain">
+         <select class="bg-transparent outline-none cursor-pointer font-medium">
+            <option value="ville">Ville</option>
+         <option value="Safi">Safi</option>
+         <option value="Marrakech">Marrakech</option>
+         <option value="Salé">Salé</option>
+         <option value="EL-Jadida">EL-Jadida</option>
+         <option value="Rabat">Rabat</option>
+         <option value="Tanger">Tanger</option>
+         <option value="Casablanca">Casablanca</option>
+         <option value="Fés">Fès</option>
+         <option value="Agadir">Agadir</option>
+         <option value="Oujda">Oujda</option>
+
+         </select>
+
+         </div>
+
+         <!-- ---------------------------------COMPTE------------------- -->
+          <img src="" alt="profile">
+
+        
+        </header>
+
+
+        <main class="grid grid-cols-1 lg:grid-cols-[minmax(0,2.5fr)_minmax(280px,0.95fr)]  gap-6">
+
+            <!-- COLONNE GAUCHE -->
+    <div class="flex flex-col gap-5">
+
+        <!-- ------------------------------bienvenu------------------- -->
+         <section class="relative flex min-h-[235px] flex-col justify-center overflow-hidden rounded-[22px] bg-cover bg-center px-7 md:px-10"
+                style="background-image: url('./images/image2.png');">
+
+           <div class="absolute inset-0 bg-gradient-to-r from-[#F8F5EF]/95 via-[#F8F5EF]/60 to-transparent"></div>
+
+           <div class="relative z-10">
+         <h1 class="text-4xl md:text-5xl font-bold text-[#34452A] mb-2">Bonjour !</h1>
+         <h2 class="text-xl md:text-3xl font-medium text-[#34452A]">Bienvenue sur FloraDesk</h2>  
+          <div class="mt-5 flex items-center gap-2">
+                    <span class="w-24 h-[2px] bg-[#718B4E]"></span>
+                    <img src="./images/Emblème circulaire de feuille aquarelle.png"
+                         alt=""
+                         class="w-11 h-11 object-cover">
+                </div>
+            </div>
+         </section>
+
+
+         <!-- ------------------pkis----------------------- -->
+           <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <article class="flex items-center gap-4 rounded-[20px] border border-[#E8E3D8] bg-[#F5F4EA] p-4 md:p-5 shadow-sm">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#DDE5C8]">
+                <img src="./images/Emblème circulaire de feuille aquarelle.png"  alt="Références"
+                class="h-10 w-10 object-contain">
+            </div>
+            <div>
+                 <span class="text-3xl font-bold">0</span>
+                  <p class="text-base md:text-lg">Références</p> 
+
+            </div>
+            </article>
+
+             <article class="flex items-center gap-4 rounded-[20px] border border-[#E8E3D8] bg-[#F5F4EA] p-4 md:p-5 shadow-sm">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#DDE5C8]">
+
+                <img src="./images/package1.png"  alt="Quantité"
+                class="h-10 w-10 object-contain">
+                </div>
+                <div>
+                 <span class="text-3xl font-bold">0</span>
+                  <p class="text-base md:text-lg">Quantité Totale</p> 
+                </div>
+            </article>
+
+
+             <article class="flex items-center gap-4 rounded-[20px] border border-[#E8E3D8] bg-[#F5F4EA] p-4 md:p-5 shadow-sm">
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#DDE5C8]">
+                <img src="./images/prix1.png"  alt="Valeur-financiere"
+                class="h-10 w-10 object-contain">
+                </div>
+                <div>
+                 <span class="text-2xl md:text-3xl font-bold whitespace-nowrap">0</span>
+                  <p class="text-base md:text-lg">Valeur Financière</p>
+                  </div> 
+            </article>
+           </section>
+
+          <!-- ------------------plantes---------------- -->
+            <section class="rounded-[22px] border border-[#E9E2D9] bg-white/50 p-4 md:p-5 shadow-sm">
+
+           <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 mb-5">
+            <div class="flex items-center gap-3">
+                <img src="./images/Emblème circulaire de feuille aquarelle.png" alt="leaf"
+                class="w-11 h-11 object-contain">
+                <h2 class="text-xl md:text-2xl font-bold">Inventaire des Plantes</h2>
+            </div>
+
+             <input
+                            type="text"
+                            id="search-inventaire"
+                            placeholder="Rechercher..."
+                            class="min-w-0 w-full sm:w-44 rounded-full border border-[#E8E1D8] bg-white/70 px-4 py-3 outline-none focus:border-[#899B68]"
+                        >
+                        
+        <!-- -----------------------FILTER---------------------- -->
+                <select  id="tri"
+                            class="rounded-full border border-[#E8E1D8] bg-[#F8F5EF] px-4 py-3 outline-none cursor-pointer">
+                    <option>tri</option>
+                    <option value=""name-asc>A-Z</option>
+                    <option value="name-desc">Z-A</option>
+                    <option value="prix-asc">PRIX croissant </option>
+                    <option value="prix-desc">PRIX décroissant </option>
+
+
+                </select>
+           
+          </div>
+   <!-- -----------------------------LES CARTES---------------------- -->
+      <section id="grid-plantes"
+                     class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <article class="overflow-hidden rounded-[18px] border border-[#EAE3DC] bg-white/70 shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+            <span>x</span>
+            <span>...</span>
+            <img src="" alt="" class="h-[150px] w-full object-cover">
+          <div class="p-4">
+            <h3 class="text-xl font-bold mb-2">nom</h3>
+            <p class="flex items-center gap-2 mb-5">Stock</p>
+            <span>0</span>
+            <button class="w-full sm:w-auto mx-auto block rounded-full bg-[#80502F] px-7 py-3 text-white transition hover:bg-[#5F3820]">Voir détails</button>
+        </div>
+        </article>
+      </section>
+
+       </section>
+     </div>
+
+          <!-- COLONNE DROITE -->
+        <aside class="flex flex-col gap-7">
+    
+    <!-- ----------------------météo--------------------- -->
+     <section class="overflow-hidden rounded-[22px] border border-[#E8E3DC] bg-cover bg-center shadow-sm"
+    style="background-image: url('./images/meteo.png');">
+        <div class="flex min-h-[270px] flex-col justify-between p-6">
+        
+             <div>
+            <span class="text-6xl text-[#F5BE3E]">☀</span>
+        <p class="text-5xl font-bold mt-2">24°C</p>
+        <p class="text-xl mt-1">Ciel dégagé</p>
+        <p class="flex items-center gap-2 mt-4">Ville</p>
+        </div>
+        </div>
+
+        <div class="grid grid-cols-2 border-t border-[#DDD8CC] bg-[#EEEAE0]/90 p-5">
+            <div class="flex items-center gap-3 border-r border-[#DCD5C9]">
+                <span class="text-3xl text-blue-400">💧</span>
+                  <div>
+                <span class="text-xl font-semibold">65%</span>
+                <p class="text-sm text-[#777166]">Humidété</p>
+                  </div>
+            </div>
+
+         <div class="flex items-center justify-center gap-2">
+                        <span class="text-3xl text-[#79A9A0]">≋</span>
+               <div>
+                <span class="text-xl font-semibold">14 Km/h</span>
+                <p class="text-sm text-[#777166]">Vent</p>
+                </div>
+            </div>
+        </div>
+     </section>
+
+
+     <!-- ------------------------------alerte--------------------- -->
+
+     <section class="relative min-h-[300px] overflow-hidden rounded-[25px] bg-cover bg-center p-7"
+                style="background-image: url('./images/alert.png');">
+       <div class="relative z-10">
+
+                    <div class="flex items-center gap-4 mb-7">
+                        <span class="text-4xl text-[#80502F]">⚠</span>
+
+                        <h2 class="text-2xl font-bold">
+                            Alerte Stock
+                        </h2>
+                    </div>
+
+                    <p class="text-xl text-[#80502F] mb-1">
+                        Thym en stock faible
+                    </p>
+
+                    <p class="text-lg text-[#80502F]">
+                        (12 unités)
+                    </p>
+        <a href="#">Voir l'Inventaire</a>
+        </div>
+
+     </section>
+     </aside>
+
+  </main>
+     <!-- --------------------------formulaire--------------------- -->
+      <section class="mt-10 rounded-[22px] border border-[#E9E2D9] bg-white/70 p-6 md:p-8 shadow-sm mb-4">
+         <h2 class="text-2xl font-bold text-[#34452A] mb-6">
+            Ajouter une plante
+        </h2>
+        <form id="form-plante" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <label for="id" class="flex flex-col gap-2">ID
+                <input type="number" name="id" placeholder="001" id="id"
+                 class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+             <label for="name" class="flex flex-col gap-2">name
+                <input type="text" name="name" placeholder="Menthe Verte" id="name"
+                 class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+             <label for="Scientificname" class="flex flex-col gap-2">Scientific name
+                <input type="text" name="Scientific name" placeholder="Mentha spicata" id="Scientificname"
+                class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+
+             <label for="catégorie" class="flex flex-col gap-2">catégorie
+                <input type="text" name="catégorie" placeholder="Aromatique" id="catégorie"
+                class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+            <label for="Exposition" class="flex flex-col gap-2">Exposition
+                <input type="text" name="Exposition" placeholder="Mi-ombre" id="Exposition"
+                class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+               <label for="arrosage"class="flex flex-col gap-2"
+               class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">Arrosage
+               <select>
+                <option>arrosage</option>
+                <option>Modéré</option>
+                <option>Fréqient</option>
+                <option>faible</option>
+
+               </select>
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+
+               <label for="quantite" class="flex flex-col gap-2">Quantité
+                <input type="number" name="quantite" placeholder="46" id="quantite"
+                class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+             <label for="prix" class="flex flex-col gap-2">Prix
+                <input type="number" name="prix" placeholder="15" id="prix"
+                class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+  <label for="img" class="flex flex-col gap-2">image
+                <input type="text" name="img" placeholder="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80" id="img"
+                class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-3 mt-3">
+                <button type="submit"
+                        class="rounded-full bg-[#80502F] px-8 py-3 text-white hover:bg-[#5F3820] transition">
+                    Ajouter
+                </button>
+
+                <button type="reset"
+                        class="rounded-full border border-[#80502F] px-8 py-3 text-[#80502F] hover:bg-[#F3EBDD] transition">
+                    Effacer
+                </button>
+            </div>
+
+        </form>
+      </section>
+    
+    
+    
+    
+    
+    <footer class="bg-cover bg-center bg-no-repeat py-10 px-6"
+    style="background-image: url('./images/footer.png');">
+
+    <div class="max-w-5xl mx-auto flex flex-col items-center gap-8">
+      <img src="./images/Logo FloraDesk – Pépinière digitale.png" alt="logo"
+      class="h-[100px] w-[200px]">
+      
+      <div class="w-full flex flex-col md:flex-row justify-between gap-8">
+      <div>
+      <h3 class="font-bold mb-4">SERVICE CLIENT</h3>
+      <p>07 55 95 66 10</p>
+      </div>
+
+       <div>
+      <h3 class="flex flex-col gap-2">EN SAVOIR PLUS</h3>
+      <a href="#" class="flex ">Mentions légales</a>
+      <a href="#" class="flex ">Conditions Générales</a>
+      <a href="#" class="flex ">Politique de confidentialité des données</a>
+      </div>
+      </div>
+      <div class="mt-8 border-t border-white/20 pt-5 text-center text-sm">2026 FloraDesk -TOUS DROITS RESERVES- REALISATION AYA</div>
+     
+    </footer>
+   
+ 
     </body>
 </html>
