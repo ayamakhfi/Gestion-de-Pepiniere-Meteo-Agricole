@@ -11,3 +11,96 @@ export function hiddetat(){
 }
 
 
+export function affichagecartes(list){
+    const grid=document.getElementById("grid-plantes");
+    grid.replaceChildren();
+       list.forEach(element => {
+    const carte=document.createElement("article");
+    carte.className="w-full max-w-[280px] overflow-hidden rounded-2xl border border-[#EAE3DC] bg-white/70 shadow-sm transition hover:-translate-y-1 hover:shadow-md";
+   
+    // --------------------x--------------------
+    const supprimer=document.createElement("span");
+    supprimer.className="text-sm text-[#80502F] cursor-pointer";
+    supprimer.textContent="x";
+
+    // --------------------------...--------------------
+  const modifier=document.createElement("span");
+    modifier.className="text-lg cursor-pointer";
+    modifier.textContent="...";
+
+    // --------------------div---------------
+   const top=document.createElement("div");
+   top.className="flex items-center justify-between px-3 pt-1 pb-2";
+   top.append(supprimer,modifier);
+
+
+//    -------------------img-----------------
+  const img=document.createElement("img");
+  img.className="rounded-xl h-[115px] w-[230px] max-w-full object-cover";
+  img.src=element.image;
+  img.alt=element.name;
+
+  const cadre=document.createElement("div");
+  cadre.className="px-3 flex justify-center";
+
+  cadre.append(img);
+
+//   ------------------name------------
+   const nom=document.createElement("h3");
+   nom.className="text-lg font-bold mb-2";
+   nom.textContent=element.name;
+
+// ----------------------category-------------
+   const category=document.createElement("span");
+   category.className="rounded-full bg-[#82966A] px-2 py-1 text-xm font-bold text-ink";
+   category.textContent=element.category;
+
+// -------------------name+category------------
+   const zone=document.createElement("div");
+   zone.className="flex items-center justify-between gap-2";
+     zone.append(nom,category);
+
+
+    // --------------------quantite-----------
+    const Stock=document.createElement("p");
+   Stock.className="flex items-center gap-2 mb-3";
+   Stock.textContent="Stock"; 
+   
+   const quantite=document.createElement("span");
+   
+   quantite.textContent=`${element.quantity}Unités`;
+
+   const zonequantite=document.createElement("div");
+   zonequantite.className="flex items-center justify-between text-sm mb-2";
+   zonequantite.append(Stock,quantite);
+
+//    ---------------------prix-----------------
+
+      const prix=document.createElement("p");
+   prix.className="flex items-center gap-2 mb-3";
+   prix.textContent="prix"; 
+   
+   const price=document.createElement("span");
+   
+   price.textContent=`${element.price}Unités`;
+
+   const zoneprice=document.createElement("div");
+   zoneprice.className="flex items-center justify-between text-sm mb-3";
+   zoneprice.append(prix,price);
+
+//    ---------------------button---------------
+   const button=document.createElement("button");
+   button.className="w-full rounded-full bg-[#80502F] px-4 py-2 text-sm text-white transition hover:bg-[#5F3820]";
+   button.textContent="Voir détails";
+
+//    -------------------------------------------
+   const div=document.createElement("div");
+   div.className="p-3";
+
+   div.append(zone,zonequantite,zoneprice,button);
+
+   carte.append(top,cadre,div);
+   grid.appendChild(carte);
+
+});
+}
