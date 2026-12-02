@@ -2,11 +2,14 @@
 
 export function afficheretat(){
     const etat=document.getElementById("etat");
+    console.log(etat);
     etat.textContent="chargement...";
+    etat.classList.remove("hidden");
 }
 
 export function hiddetat(){
    const etat=document.getElementById("etat");
+   console.log(etat)
    etat.classList.add("hidden") ;
 }
 
@@ -36,14 +39,25 @@ export function affichagecartes(list){
 
 //    -------------------img-----------------
   const img=document.createElement("img");
-  img.className="rounded-xl h-[115px] w-[230px] max-w-full object-cover";
+  img.className=" rounded-xl h-[115px] w-[230px] max-w-full object-cover";
   img.src=element.image;
   img.alt=element.name;
 
-  const cadre=document.createElement("div");
-  cadre.className="px-3 flex justify-center";
+//   -------------------stock critique--------
+const limit=document.createElement("span")
+limit.className=" absolute top-3 right-2 text-red-500 rounded-full bg-white px-2 py-1 text-xm font-bold hidden";
+limit.textContent="Stock critique";
 
-  cadre.append(img);
+
+if(element.quantity<=5){
+   limit.classList.remove("hidden");
+}
+
+
+  const cadre=document.createElement("div");
+  cadre.className=" relative px-3 flex justify-center";
+
+  cadre.append(img,limit);
 
 //   ------------------name------------
    const nom=document.createElement("h3");
@@ -104,3 +118,4 @@ export function affichagecartes(list){
 
 });
 }
+
