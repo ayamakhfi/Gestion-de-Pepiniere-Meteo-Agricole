@@ -1,6 +1,7 @@
 import { afficheretat , hiddetat ,affichagecartes} from "./ui.js";
-import { chargerdata ,addplante} from "./services/api.js";
+import { chargerdata ,addplante,suppression} from "./services/api.js";
 import { regeximg,regexnom,regexprix,regexquantite,regexid,validation } from "./validation.js";
+import { calculerKpis } from "./kpis.js";
 
 let offset=10;
 
@@ -10,7 +11,8 @@ async function afficher() {
         
     const data=await chargerdata();
     console.log(data);
-     affichagecartes(data);}
+     affichagecartes(data);
+    calculerKpis(data);}
     catch(error){
         console.error(error.message)
     }
@@ -97,8 +99,8 @@ const inputwatering=form.querySelector(`[name="arrosage"]`);
         category:inputcategory.value,
         exposition:inputexposition.value,
         watering:inputwatering.value,
-        quantity:inputquantite.value,
-        price:inputprix.value,
+        quantity:Number(inputquantite.value),
+        price:Number(inputprix.value),
         image:inputimg.value
     }
 
@@ -116,3 +118,28 @@ const inputwatering=form.querySelector(`[name="arrosage"]`);
   })
 
 
+// ----------------------modifier--------------------
+const grid=document.getElementById("grid-plantes");
+// grid.addEventListener("click",(e)=>{
+//     const modifier=e.target.closest('[data-action="modifier"]');
+//     const carte=
+// })
+
+// ---------------------supprimer-----------------
+grid.addEventListener("click",async(e)=>{
+    const button=e.target.closest('[data-action]');
+    if(!button)return;
+    const carte=button.dataset.id;
+    console.log(carte);
+    
+      const confirmation=confirm("vouler-vous vraiment supprimer cette plante")
+      if(confirmation){
+       const resultat=await suppression(carte) ;
+       console.log("a",resultat)
+       if(resultat){
+        alert("Plante supprimée");
+        afficher();
+       }
+      }
+
+})
