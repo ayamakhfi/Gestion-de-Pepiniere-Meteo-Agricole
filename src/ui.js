@@ -25,11 +25,14 @@ export function affichagecartes(list){
     const supprimer=document.createElement("span");
     supprimer.className="text-sm text-[#80502F] cursor-pointer";
     supprimer.textContent="x";
+    supprimer.dataset.action="supprimer";
+    supprimer.dataset.id=element.id;
 
     // --------------------------...--------------------
   const modifier=document.createElement("span");
     modifier.className="text-lg cursor-pointer";
     modifier.textContent="...";
+    modifier.dataset.action="modifier";
 
     // --------------------div---------------
    const top=document.createElement("div");
