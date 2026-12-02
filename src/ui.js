@@ -33,6 +33,7 @@ export function affichagecartes(list){
     modifier.className="text-lg cursor-pointer";
     modifier.textContent="...";
     modifier.dataset.action="modifier";
+    modifier.dataset.id=element.id;
 
     // --------------------div---------------
    const top=document.createElement("div");
