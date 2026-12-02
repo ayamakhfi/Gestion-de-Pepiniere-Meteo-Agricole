@@ -80,7 +80,7 @@
                 class="h-10 w-10 object-contain">
             </div>
             <div>
-                 <span class="text-3xl font-bold">0</span>
+                 <span class=" reference text-3xl font-bold">0</span>
                   <p class="text-base md:text-lg">Références</p> 
 
             </div>
@@ -93,7 +93,7 @@
                 class="h-10 w-10 object-contain">
                 </div>
                 <div>
-                 <span class="text-3xl font-bold">0</span>
+                 <span class="stock text-3xl font-bold">0</span>
                   <p class="text-base md:text-lg">Quantité Totale</p> 
                 </div>
             </article>
@@ -105,7 +105,7 @@
                 class="h-10 w-10 object-contain">
                 </div>
                 <div>
-                 <span class="text-2xl md:text-3xl font-bold whitespace-nowrap">0</span>
+                 <span class="totale text-2xl md:text-3xl font-bold whitespace-nowrap">0</span>
                   <p class="text-base md:text-lg">Valeur Financière</p>
                   </div> 
             </article>
@@ -127,7 +127,7 @@
                             placeholder="Rechercher..."
                             class="min-w-0 w-full sm:w-44 rounded-full border border-[#E8E1D8] bg-white/70 px-4 py-3 outline-none focus:border-[#899B68]"
                         >
-                        
+
         <!-- -----------------------FILTER---------------------- -->
                 <select  id="tri"
                             class="rounded-full border border-[#E8E1D8] bg-[#F8F5EF] px-4 py-3 outline-none cursor-pointer">
@@ -144,17 +144,30 @@
    <!-- -----------------------------LES CARTES---------------------- -->
       <section id="grid-plantes"
                      class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-        <article class="overflow-hidden rounded-[18px] border border-[#EAE3DC] bg-white/70 shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+        <p id="etat" class="hidden">chargement...</p>
+        <!-- <article class="overflow-hidden rounded-[18px] border border-[#EAE3DC] bg-white/70 shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="flex flex-row items-center justify-between p-4">
             <span>x</span>
             <span>...</span>
-            <img src="" alt="" class="h-[150px] w-full object-cover">
+            </div>
+            <img src="" alt="" class=" rounded-xl h-[150px] w-full object-cover">
           <div class="p-4">
-            <h3 class="text-xl font-bold mb-2">nom</h3>
-            <p class="flex items-center gap-2 mb-5">Stock</p>
+             <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xl font-bold mb-2">name</h3>
+            <span class="rounded-full bg-[#82966A] px-3 py-1 text-sm font-bold text-ink">catégorie</span>
+           </div>
+             <div class="grid grid-cols-2 justify-between text-xl font-semibold">
+            <p class="flex items-center gap-2 mb-3">Stock</p>
             <span>0</span>
+
+            <p class="flex items-center gap-1 mb-3">prix</p>
+            <span>0</span>
+        </div>
             <button class="w-full sm:w-auto mx-auto block rounded-full bg-[#80502F] px-7 py-3 text-white transition hover:bg-[#5F3820]">Voir détails</button>
         </div>
-        </article>
+        </article> -->
+
+        <button type="button"></button>
       </section>
 
        </section>
@@ -248,30 +261,50 @@
                 <p class="erreur text-red-600 text-sm"></p>
             </label>
 
-
-             <label for="catégorie" class="flex flex-col gap-2">catégorie
-                <input type="text" name="catégorie" placeholder="Aromatique" id="catégorie"
-                class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
-                <p class="erreur text-red-600 text-sm"></p>
-            </label>
-
-            <label for="Exposition" class="flex flex-col gap-2">Exposition
-                <input type="text" name="Exposition" placeholder="Mi-ombre" id="Exposition"
-                class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
-                <p class="erreur text-red-600 text-sm"></p>
-            </label>
-
-               <label for="arrosage"class="flex flex-col gap-2"
-               class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">Arrosage
-               <select>
-                <option>arrosage</option>
-                <option>Modéré</option>
-                <option>Fréqient</option>
-                <option>faible</option>
+             <label for="arrosage"class="flex flex-col gap-2"
+               class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">catégorie
+               <select name="catégorie" class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <option>catégorie</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
 
                </select>
                 <p class="erreur text-red-600 text-sm"></p>
             </label>
+
+
+
+
+             <label for="arrosage"class="flex flex-col gap-2"
+               class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">Exposition
+               <select name="Exposition" class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <option>Exposition</option>
+                <option value="Soleil">Soleil</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Ombre">Ombre</option>
+
+               </select>
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+
+
+
+               <label for="arrosage"class="flex flex-col gap-2"
+               class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">Arrosage
+               <select name="arrosage" class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
+                <option>arrosage</option>
+                <option value="Modéré">Modéré</option>
+                <option value="Fréquent">Fréquent</option>
+                <option value="faible">faible</option>
+
+               </select>
+                <p class="erreur text-red-600 text-sm"></p>
+            </label>
+
+
 
 
                <label for="quantite" class="flex flex-col gap-2">Quantité
@@ -281,7 +314,7 @@
             </label>
 
              <label for="prix" class="flex flex-col gap-2">Prix
-                <input type="number" name="prix" placeholder="15" id="prix"
+                <input type="number enrier" name="prix" placeholder="15" id="prix"
                 class="rounded-xl border border-[#DDD5C9] bg-[#F8F5EF] p-3 outline-none focus:border-[#899B68]">
                 <p class="erreur text-red-600 text-sm"></p>
             </label>
@@ -335,6 +368,6 @@
      
     </footer>
    
- 
+ <script type="module" src="./src/main.js"></script>
     </body>
 </html>
