@@ -1,15 +1,21 @@
 import { afficheretat , hiddetat ,affichagecartes} from "./ui.js";
-import { chargerdata ,addplante,suppression} from "./services/api.js";
+import { chargerdata ,addplante,suppression, modification,recuperer} from "./services/api.js";
 import { regeximg,regexnom,regexprix,regexquantite,regexid,validation } from "./validation.js";
 import { calculerKpis } from "./kpis.js";
 
 let offset=10;
 
+let nom="";
+let categori="";
+let tri="";
+let order="";
+
+
 async function afficher() {
     afficheretat();
     try{
         
-    const data=await chargerdata();
+    const data=await chargerdata(nom,categori,tri,order);
     console.log(data);
      affichagecartes(data);
     calculerKpis(data);}
@@ -76,6 +82,10 @@ const inputwatering=form.querySelector(`[name="arrosage"]`);
         validerformulaire(inputprix,messageprix,regexprix,"forme invalide")
        validerformulaire(inputimg,messageimg,regeximg,"forme invalide")
   
+
+
+
+  let type="ajouter";
 // ----------------submit------------
   form.addEventListener("submit",async (e)=>{
     e.preventDefault();
@@ -106,29 +116,61 @@ const inputwatering=form.querySelector(`[name="arrosage"]`);
 
     console.log(nouvelleplante);
 
-   try{
+   if(type==="ajouter"){
    const result=await addplante(nouvelleplante);
      if(result){
       form.reset();
-      afficher();
-     }}
-     catch(error){
-      console.error(error)
-     }
+      afficher();}
+   }
+
+    else if(type==="modification"){
+      console.log("ID :", inputid.value);
+console.log("Plante envoyée :", nouvelleplante);
+      const change=await modification(inputid.value,nouvelleplante);
+      console.log("Plante retournée :", change);
+      if(change){
+        form.reset();
+        afficher();
+        type="ajouter";
+      }
+    }
   })
+    
+ 
 
 
 // ----------------------modifier--------------------
 const grid=document.getElementById("grid-plantes");
-// grid.addEventListener("click",(e)=>{
-//     const modifier=e.target.closest('[data-action="modifier"]');
-//     const carte=
-// })
+grid.addEventListener("click",async (e)=>{
+    const modifier=e.target.closest('[data-action="modifier"]');
+    if(!modifier)return;
+    const carte=modifier.dataset.id;
+    const choix=await recuperer(carte);
+    if(!choix)return;
+  //  ------------les information du carte---------
+    inputnom.value=choix.name;
+    inputscientifique.value=choix.scientificName;
+    inputcategory.value=choix.category;
+    inputexposition.value=choix.exposition;
+    inputwatering.value=choix.watering;
+    inputquantite.value=Number(choix.quantity);
+    inputprix.value=Number(choix.price);
+    inputimg.value=choix.image;
+
+    inputid.value=choix.id;
+
+    type="modification";
+
+})
+
+
 
 // ---------------------supprimer-----------------
 grid.addEventListener("click",async(e)=>{
-    const button=e.target.closest('[data-action]');
+    const button=e.target.closest('[data-action="supprimer"]');
     if(!button)return;
+
+    
     const carte=button.dataset.id;
     console.log(carte);
     
@@ -143,3 +185,4 @@ grid.addEventListener("click",async(e)=>{
       }
 
 })
+
