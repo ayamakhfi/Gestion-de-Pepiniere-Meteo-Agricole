@@ -100,7 +100,7 @@ if(element.quantity<=5){
    
    const price=document.createElement("span");
    
-   price.textContent=`${element.price}Unités`;
+   price.textContent=`${element.price}DH`;
 
    const zoneprice=document.createElement("div");
    zoneprice.className="flex items-center justify-between text-sm mb-3";
