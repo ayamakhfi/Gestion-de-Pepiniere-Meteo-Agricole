@@ -220,3 +220,40 @@ const recherche=document.getElementById("recherche");
     affichagecartes(filt);
     calculerKpis(filt);
    })
+
+
+   // -----------------------trier---------------
+const trier=document.getElementById("tri");
+ trier.addEventListener("change",async()=>{
+     console.log("click");
+    
+    let choix= trier.value;
+    if(choix==="name-asc"){
+       tri="name";
+        order="asc"
+    }
+    else if(choix==="name-desc"){
+      tri="name"
+      order="desc"
+    }
+    else if(choix==="price-asc"){
+      tri="price"
+      order="asc"
+    }
+    else if(choix==="price-desc"){
+      tri="price"
+      order="desc"
+    }
+    else if(choix==="quantity-asc"){
+      tri="quantity"
+      order="asc"
+    }
+    else {
+      tri="quantity"
+      order="desc"
+    }
+         const liste=await chargerdata(nom,categori,tri,order);
+         affichagecartes(liste);
+         calculerKpis(liste);
+
+ });
