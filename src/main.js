@@ -186,3 +186,28 @@ grid.addEventListener("click",async(e)=>{
 
 })
 
+// ------------------recherche--------------
+//  async function search(text){
+//     nom=text;
+//     const searchname= await chargerdata(nom);
+//     affichagecartes(searchname)
+//   }
+      // ------------------debouce---------
+        function debouce(funct,delay=500){
+            let timeout;
+            return function(...args){
+           clearTimeout(timeout);
+          timeout=setTimeout(()=>
+          funct(...args),delay);
+      };
+      }
+
+    const count=debouce(search,500);
+const recherche=document.getElementById("recherche");
+   recherche.addEventListener("input",debouce(async()=>{
+    
+     nom=recherche.value.trim();
+        const searchname= await chargerdata(nom,categori,tri,order);
+    affichagecartes(searchname)},500))
+
+    
