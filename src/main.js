@@ -210,4 +210,13 @@ const recherche=document.getElementById("recherche");
         const searchname= await chargerdata(nom,categori,tri,order);
     affichagecartes(searchname)},500))
 
-    
+    // ----------------filter----------------
+ const filter=document.getElementById("filter");
+   filter.addEventListener("change",async()=>{
+     console.log("click");
+    categori=filter.value;
+    console.log(categori);
+    const filt=await chargerdata(nom,categori,tri,order)
+    affichagecartes(filt);
+    calculerKpis(filt);
+   })
