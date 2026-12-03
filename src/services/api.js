@@ -1,6 +1,19 @@
-export async function chargerdata(){
+
+
+export async function chargerdata(categori){
+      let url="http://localhost:3000/plants"
+
+      console.log("Paramètres reçus :",categori);
+
+    // ---------------filter---------------
+           if(categori!==""){
+            url+=`?category=${categori}`;}
+
+    
+
     try{
-        const responce=await fetch("http://localhost:3000/plants");
+        console.log(url)
+        const responce=await fetch(url);
 
     if(!responce.ok){
         throw new Error(`HTTP.error:{response status}`);
@@ -32,10 +45,64 @@ export async function addplante(nouvelleplante){
     }
 
     const data=await responce.json();
+    
     return data;
+    
 
   }
   catch(error){
     console.error(error);
   }
+}
+
+
+// ---------------------DELETE--------
+ export async function suppression(id){
+    try{
+        const responce=await fetch(`http://localhost:3000/plants/${id}`,{
+        method:"DELETE" });
+
+    if(!responce.ok){
+        throw new Error("Erreur lors de suppression");
+    } 
+    return true;
+ }
+ catch(error){
+    console.error(error);
+ }
+}
+
+// --------------------modifier-----------
+export async function modification(id, plante){
+    try{
+        const responce=await fetch(`http://localhost:3000/plants/${id}`,{
+            method:"PUT",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(plante)
+        });
+
+        if(!responce.ok){
+            throw new Error("Error lors de la modification")
+        }
+
+        const data=await responce.json(plante);
+        return data;
+    }
+
+    catch(error){console.error(error)}
+}
+
+// -------------------recuperer le plante----------------
+export async function recuperer(id){
+    try{
+        const responce=await fetch(`http://localhost:3000/plants/${id}`);
+        if(!responce.ok){
+            throw new Error("Error lors de la récupération");
+        }
+        const data=await responce.json();
+        return data;
+    }
+    catch(error){
+        console.error(error);
+    }
 }
