@@ -1,6 +1,6 @@
 
 
-export async function chargerdata(nom,categori){
+export async function chargerdata(nom,categori,tri,order){
       let url="http://localhost:3000/plants"
 
       console.log("Paramètres reçus :",nom,categori);
