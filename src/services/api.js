@@ -1,14 +1,21 @@
 
 
-export async function chargerdata(categori){
+export async function chargerdata(nom,categori){
       let url="http://localhost:3000/plants"
 
-      console.log("Paramètres reçus :",categori);
+      console.log("Paramètres reçus :",nom,categori);
 
     // ---------------filter---------------
            if(categori!==""){
             url+=`?category=${categori}`;}
-
+ //   --------------recherche------------
+           if(nom!==""){
+               if(categori!==""){
+             url+=`&name=${nom}`;}
+             else{
+            url+=`?name=${(nom)}`;
+            }
+            }
     
 
     try{
