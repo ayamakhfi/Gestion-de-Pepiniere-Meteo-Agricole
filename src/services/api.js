@@ -16,6 +16,15 @@ export async function chargerdata(nom,categori){
             url+=`?name=${(nom)}`;
             }
             }
+         // ---------------tri-----------------
+           if(tri!==""){
+               if(categori!==""||nom!==""){
+                 url+=`&_sort=${tri}&_order=${order}`;
+               }
+
+               else{
+            url+=`?_sort=${tri}&_order=${order}`;}
+           }
     
 
     try{
