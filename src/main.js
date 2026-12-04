@@ -2,6 +2,8 @@ import { afficheretat , hiddetat ,affichagecartes} from "./ui.js";
 import { chargerdata ,addplante,suppression, modification,recuperer} from "./services/api.js";
 import { regeximg,regexnom,regexprix,regexquantite,regexid,validation } from "./validation.js";
 import { calculerKpis } from "./kpis.js";
+import { getdata, getville} from "./services/meteoapi.js";
+import { gardeville, stockville } from "./storage.js";
 
 let offset=10;
 
@@ -257,3 +259,53 @@ const trier=document.getElementById("tri");
          calculerKpis(liste);
 
  });
+
+
+// ---------meteo-----------------------
+
+const vent=document.querySelector(".vent");
+const humidété=document.querySelector(".humidété");
+const temperature=document.querySelector(".temperature ");
+const lieux=document.querySelector(".lieux ");
+
+const ville=document.getElementById("ville")
+
+ const ancienne=gardeville();
+ 
+let lieu=ancienne;
+if (ancienne){
+ async function garde(lieu){
+  stockville(lieu);
+  console.log(lieu);
+  const data=await getdata(lieu);
+  console.log("lieu",data)
+
+  vent.textContent=`${data.current.wind_speed_10m}Km/h`;
+  humidété.textContent=`${data.current.precipitation}mm`;
+  temperature.textContent=`${data.current.temperature_2m}°C`;
+    lieux.textContent=lieu; 
+ }
+
+ garde(lieu);}
+
+ville.addEventListener("change",async()=>{
+   
+    lieu=ville.value;
+
+  stockville(lieu);
+  console.log(lieu);
+  const data=await getdata(lieu);
+  console.log("lieu",data)
+
+  vent.textContent=`${data.current.wind_speed_10m}Km/h`;
+  humidété.textContent=`${data.current.precipitation}mm`;
+  temperature.textContent=`${data.current.temperature_2m}°C`;
+    lieux.textContent=lieu; 
+
+})
+
+
+
+
+
+
