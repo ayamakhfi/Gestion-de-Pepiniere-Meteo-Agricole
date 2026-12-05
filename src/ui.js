@@ -123,3 +123,18 @@ if(element.quantity<=5){
 });
 }
 
+// ------------alertstock--------------
+export function listestock(list){
+   const groupe=document.getElementById("groupe");
+   groupe.className=("mb-2")
+list.forEach(element => {
+   const alert=document.createElement("p");
+   alert.className=("text-xl text-[#80502F] mb-1")
+   const unites=document.createElement("p");
+   unites.className=("text-lg text-red-500");
+  alert.textContent=`-${element.name} en stock faible`;
+  unites.textContent=`(${element.quantity}unités)`;
+  groupe.append(alert,unites)
+});
+
+}
