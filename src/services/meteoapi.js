@@ -26,8 +26,7 @@ export async function getdata(ville){
       const lon=result.results[0].longitude;
       console.log(lat,lon)
      try{
-        const responce=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,precipitation
-`);
+        const responce=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}8&current=temperature_2m,relative_humidity_2m,dew_point_2m,cloud_cover,pressure_msl,wind_speed_10m,precipitation,weather_code&daily=precipitation_probability_max&forecast_days=1&timezone=auto`);
         if(!responce.ok){
             throw new Error("Erreur lors de la récupération de la météo ")
         }
