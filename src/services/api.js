@@ -40,17 +40,18 @@ export async function chargerdata(nom,categori,tri,order){
     return data;
     }
 
-   catch(error){console.error(error.message);}
+   catch(error)
+   {    
+        console.error(error.message);
+   }
 }
 
-const apimeteo="https://www.meteosource.com/documentation#tag/weather/GET/point";
 
-// const url=http://localhost:3000/plants?_limit=10&_offset=${offset}
 
 // ----------------------post------------------
 export async function addplante(nouvelleplante){
     try{
-    const responce=await fetch("http://localhost:3000/plants",{
+    const responce=await fetch(`http://localhost:3000/plants`,{
         method: "POST" ,
         headers:{"Content-Type":"application/json"},
         body:JSON.stringify(nouvelleplante)
