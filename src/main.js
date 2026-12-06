@@ -312,6 +312,7 @@ const temperature=document.querySelector(".temperature ");
 const lieux=document.querySelector(".lieux ");
 const pluie=document.querySelector("#pluie");
 const texte=document.querySelector(".texte");
+const erreurMeteo=document.getElementById("erreurmeteo")
 
 const ville=document.getElementById("ville")
 
@@ -322,8 +323,15 @@ if (ancienne){
  async function garde(lieu){
   stockville(lieu);
   console.log(lieu);
+  try{
+    erreurMeteo.classList.add("hidden")
   const data=await getdata(lieu);
   console.log("lieu",data)
+ if(!data){
+  throw new Error ("Données météo indisponibles.")
+ }
+  
+  
 
   vent.textContent=`${data.current.wind_speed_10m}Km/h`;
   humidété.textContent=`${data.current.relative_humidity_2m}%`;
@@ -351,7 +359,11 @@ if (ancienne){
    else if(data.current.weather_code>=95 && data.current.weather_code<=99){
    texte.textContent="Orage ";}
 
-   else{texte.textContent="Conditions inconnues";}
+   else{texte.textContent="Conditions inconnues";}}
+   catch(error){
+      erreurMeteo.textContent=error.message;
+      erreurMeteo.classList.remove("hidden");
+   }
 
  }
 
