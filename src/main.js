@@ -49,7 +49,6 @@ afficher();
 
 
 
-
 //  -----------------------alertstock----------------
 
 function alertstock(list){
@@ -96,11 +95,18 @@ const messageimg=inputimg.nextElementSibling;
 
 // -----------------------exposition--------------
 const inputexposition=form.querySelector(`[name="Exposition"]`);
+const messageexposition=inputexposition.nextElementSibling;
 
 // -------------------------------category----------------
 const inputcategory=form.querySelector(`[name="catégorie"]`);
+const messagecategory=inputcategory.nextElementSibling;
+
+
 // ----------------watering----------------
 const inputwatering=form.querySelector(`[name="arrosage"]`);
+const messagewatering=inputwatering.nextElementSibling;
+
+
 
 // ------------------------validation des champs----------------
 
@@ -140,6 +146,13 @@ const inputwatering=form.querySelector(`[name="arrosage"]`);
 
       //  console.log(verification);
      if(!verification)return;
+     if(inputexposition.value==="" || inputcategory.value==="" || inputwatering.value===""){
+         messageexposition.textContent="choisi un type";
+         messagecategory.textContent="choisi un type";
+         messagewatering.textContent="choisi un type";
+
+       return;  
+     }
      
      if(type==="ajouter")
       {id=`PLT-${Date.now()}`;}
